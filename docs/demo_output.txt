@@ -1,0 +1,75 @@
+
+------------------------------------------------------------------------------
+corpus
+------------------------------------------------------------------------------
+devices with a recorded rank : 294
+published infs scanned       : 901
+index entries on this os     : 41489
+driver store packages        : 887
+os                           : 10.0.26300 amd64
+collected                    : 2026-12-08T14:55:58Z
+
+------------------------------------------------------------------------------
+1. one binding decision, explained
+------------------------------------------------------------------------------
+device      : Realtek PCIe GbE Family Controller
+class       : Net
+hardware ids:
+  [0] PCI\VEN_10EC&DEV_8168&SUBSYS_208F1043&REV_15
+  [1] PCI\VEN_10EC&DEV_8168&SUBSYS_208F1043
+  [2] PCI\VEN_10EC&DEV_8168&CC_020000
+  [3] PCI\VEN_10EC&DEV_8168&CC_0200
+compatible ids:
+  [0] PCI\VEN_10EC&DEV_8168&REV_15
+  [1] PCI\VEN_10EC&DEV_8168
+  [2] PCI\VEN_10EC&CC_020000
+  [3] PCI\VEN_10EC&CC_0200
+  [4] PCI\VEN_10EC
+  [5] PCI\CC_020000&DT_0
+  [6] PCI\CC_020000
+  [7] PCI\CC_0200&DT_0
+  [8] PCI\CC_0200
+
+candidates, best first:
+  oem96.inf        0x00ff0000 feature_score=0xff inf hardware id vs device hardware id inf_compat_pos=0 device_pos=0
+      matched pci\ven_10ec&dev_8168&subsys_208f1043&rev_15 via hardware id, section RTL8168HS5WOLHideDisable.ndi, provider Realtek
+  rtcx21x64.inf    0x00ff1000 feature_score=0xff inf compatible id vs device hardware id inf_compat_pos=0 device_pos=0
+      matched pci\ven_10ec&dev_8168&subsys_208f1043&rev_15 via hardware id, section RTL8168HS5WOLHideDisable.ndi, provider Microsoft
+  rt640x64.inf     0x00ff3001 feature_score=0xff inf compatible id vs device compatible id inf_compat_pos=0 device_pos=1
+      matched pci\ven_10ec&dev_8168 via compatible id, section RTL8168Series.ndi, provider Microsoft
+
+bindrank picks : oem96.inf  rank 0x00ff0000
+windows bound  : oem96.inf  rank 0x00ff0000
+agreement      : yes
+
+------------------------------------------------------------------------------
+2. does the model reproduce the rank the kernel stored
+------------------------------------------------------------------------------
+exact 32 bit rank match : 294 of 294
+value mismatch          : 0
+pair missing from index : 0
+
+------------------------------------------------------------------------------
+3. picking the winner without a rank model
+------------------------------------------------------------------------------
+rank       94.2%  (277 of 294)   the rank model
+newest     84.7%  (249 of 294)   newest DriverVer among all matching infs
+specific   89.1%  (262 of 294)   longest matched id, then newest DriverVer
+
+devices whose store now holds a strictly lower ranked package: 16
+  Intel Processor                bound cpu.inf      0x00ff0004 -> available oem108.inf   0x00ff0000
+  Intel Processor                bound cpu.inf      0x00ff0004 -> available oem108.inf   0x00ff0000
+  Intel Processor                bound cpu.inf      0x00ff0004 -> available oem108.inf   0x00ff0000
+  ... and 13 more
+devices where two packages tie on rank and the tie broke the other way: 1
+
+------------------------------------------------------------------------------
+4. minimum binding preserving package set
+------------------------------------------------------------------------------
+whole driver store      :  5655.7 MB  887 packages
+matches any device      :  1359.4 MB  152 packages
+needed to keep bindings :   811.7 MB  120 packages
+
+every kept package is the sole winner of at least one device, so the set
+is both necessary and sufficient: 547.6 MB smaller than keeping every
+package that merely matches something.

@@ -1,0 +1,3 @@
+# The library, the validation and the demo need only the standard library.
+# matplotlib is used by scripts/make_chart.py to render docs/before_after.png.
+matplotlib>=3.5

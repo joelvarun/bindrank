@@ -1,0 +1,68 @@
+{
+ "devices": 294,
+ "rank_agreement": {
+  "total": 294,
+  "exact": 294,
+  "not_in_index": 0,
+  "mismatch": 0
+ },
+ "strategies": {
+  "rank": {
+   "inf_correct": 277,
+   "total": 294,
+   "inf_accuracy": 94.21768707482993,
+   "id_correct": 277,
+   "no_candidate": 0
+  },
+  "newest": {
+   "inf_correct": 249,
+   "total": 294,
+   "inf_accuracy": 84.6938775510204,
+   "id_correct": 249,
+   "no_candidate": 0
+  },
+  "specific": {
+   "inf_correct": 262,
+   "total": 294,
+   "inf_accuracy": 89.1156462585034,
+   "id_correct": 262,
+   "no_candidate": 0
+  }
+ },
+ "classes": {
+  "2": 81,
+  "3": 13,
+  "0": 179,
+  "1": 21
+ },
+ "feature_scores": {
+  "255": 274,
+  "0": 8,
+  "251": 2,
+  "128": 6,
+  "252": 2,
+  "207": 2
+ },
+ "payload_bytes": {
+  "store": 5655722212,
+  "matching": 1359369444,
+  "minimal": 811736851
+ },
+ "packages": {
+  "store": 887,
+  "matching": 152,
+  "minimal": 120
+ },
+ "infs_scanned": 152,
+ "index_entries": 213,
+ "meta": {
+  "inf_dir": "C:\\WINDOWS\\INF",
+  "devices_present": 300,
+  "collected_utc": "2026-12-08T14:55:58Z",
+  "instance_ids": "redacted",
+  "inf_files_scanned": 901,
+  "index_entries_total": 41489,
+  "index_entries_frozen": 213,
+  "version": 1
+ }
+}
